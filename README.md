@@ -1,66 +1,139 @@
-# DriveGO – Car Rental API
+# DriveGo – Car Rental System
 
 ## Project Description
 
-DriveGO is a car rental management system developed using Node.js and Express.js.
+DriveGo is a web-based car rental system developed as part of the Server-Side Programming course.
 
-The system allows users to view available cars, search for vehicles, and manage car rental bookings through a REST API.
+The system allows users to view cars, check vehicle availability, create rental bookings and view booking summaries.
 
-## Technologies Used
+The backend is developed using Node.js and Express, following the MVC architecture.
+
+## Exercise 3 – Models
+
+This exercise extends Exercise 2 by introducing the Models layer.
+
+The Models layer is responsible for saving and retrieving data from a MySQL database.
+
+### Current Progress
+
+- Express server configuration.
+- REST API routes.
+- Controllers for cars and bookings.
+- Car and Booking model classes.
+- SQL INSERT and SELECT functions.
+- Asynchronous operations using async/await.
+- Parameterized SQL queries.
+
+### Pending Integration
+
+- MySQL database connection.
+- Updating Controllers to use the Models.
+- Testing GET and POST requests using Postman.
+
+## Technologies
 
 - Node.js
 - Express.js
 - JavaScript
 - REST API
 - JSON
-
-## API Endpoints
-
-### Cars API
-
-| HTTP Method | API Endpoint | Controller Function | Description |
-|---|---|---|---|
-| GET | `/api/cars` | `carsController.getAllCars` | Returns all cars |
-| GET | `/api/cars/available` | `carsController.getAvailableCars` | Returns available cars |
-| GET | `/api/cars/search?q=Toyota` | `carsController.searchCars` | Searches cars by brand or model |
-| GET | `/api/cars/:id` | `carsController.getCarById` | Returns a car by ID |
-| POST | `/api/cars` | `carsController.addCar` | Adds a new car |
-| PUT | `/api/cars/:id` | `carsController.updateCar` | Updates car details |
-| DELETE | `/api/cars/:id` | `carsController.deleteCar` | Deletes a car |
-
-### Bookings API
-
-| HTTP Method | API Endpoint | Controller Function | Description |
-|---|---|---|---|
-| GET | `/api/bookings` | `bookingsController.getAllBookings` | Returns all bookings |
-| GET | `/api/bookings/summary` | `bookingsController.getBookingsSummary` | Returns booking statistics |
-| GET | `/api/bookings/search?q=Daniel` | `bookingsController.searchBookings` | Searches bookings |
-| GET | `/api/bookings/:id` | `bookingsController.getBookingById` | Returns a booking by ID |
-| POST | `/api/bookings` | `bookingsController.addBooking` | Creates a new booking |
-| PUT | `/api/bookings/:id` | `bookingsController.updateBooking` | Updates a booking |
-| DELETE | `/api/bookings/:id` | `bookingsController.deleteBooking` | Deletes a booking |
+- MySQL (integration in progress)
+- MVC Architecture
+- Git & GitHub
 
 ## Project Structure
 
-- `app.js` – Main Express server
-- `routes/cars.js` – Car API routes
-- `routes/bookings.js` – Booking API routes
-- `controllers/carsController.js` – Car operations
-- `controllers/bookingsController.js` – Booking operations
-- `package.json` – Project dependencies
+```text
+DriveGo/
+├── app.js
+├── routes/
+│   ├── cars.js
+│   └── bookings.js
+├── controllers/
+│   ├── carsController.js
+│   └── bookingsController.js
+├── models/
+│   ├── cars.js
+│   └── bookings.js
+├── package.json
+├── package-lock.json
+├── .gitignore
+└── README.md
+```
 
-## How to Run
+## API Endpoints – Exercise 3
 
-1. Clone or download the repository.
-2. Open the project folder.
-3. Run `npm install` to install dependencies.
-4. Run `node app.js` to start the server.
-5. Open `http://localhost:3000`.
+The following table describes the planned API endpoints for Exercise 3.
 
-## Exercise 2 – Controllers
+| HTTP Method | Controller Function | API Endpoint | Response |
+|---|---|---|---|
+| GET | carsController.getAllCars | /api/cars | List of all cars |
+| GET | carsController.getAvailableCars | /api/cars/available | List of available cars |
+| GET | bookingsController.getAllBookings | /api/bookings | List of all bookings |
+| GET | bookingsController.getBookingsSummary | /api/bookings/summary | Booking summary |
+| POST | carsController.addCar | /api/cars | Car creation confirmation and inserted ID |
+| POST | bookingsController.addBooking | /api/bookings | Booking creation confirmation and inserted ID |
 
-The project separates API routes from controller functions.
+## Models
 
-Routes define the API endpoints, while controllers handle requests and return JSON responses.
+### Car Model
 
-The controllers include functions for retrieving, searching, adding, updating, and deleting cars and bookings.
+| Function | Description |
+|---|---|
+| constructor() | Initializes a car object |
+| save() | Inserts a car into the database |
+| getAll() | Retrieves all cars |
+| getAvailable() | Retrieves available cars |
+
+### Booking Model
+
+| Function | Description |
+|---|---|
+| constructor() | Initializes a booking object |
+| save() | Inserts a booking into the database |
+| getAll() | Retrieves all bookings |
+| getSummary() | Retrieves booking statistics by status |
+
+## Architecture
+
+```text
+Client
+  |
+Routes
+  |
+Controllers
+  |
+Models
+  |
+MySQL Database
+```
+
+## Installation
+
+```bash
+npm install
+```
+
+## Running the Server
+
+```bash
+node app.js
+```
+
+Server address:
+
+http://localhost:3000
+
+## Development Status
+
+Exercise 1 - Routes: Completed
+
+Exercise 2 - Controllers: Completed
+
+Exercise 3 - Models: In Progress
+
+## Academic Project
+
+Server-Side Programming - Cyber
+
+The Academic College of Tel Aviv-Yaffo
